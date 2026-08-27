@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/StevanFreeborn.Atproto.IdentityResolver/StevanFreeborn.Atproto.IdentityResolver.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/StevanFreeborn.Atproto.IdentityResolver.Tests/StevanFreeborn.Atproto.IdentityResolver.Tests.csproj" />
+  </Folder>
+</Solution>
