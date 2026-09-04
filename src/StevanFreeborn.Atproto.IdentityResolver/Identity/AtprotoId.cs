@@ -1,17 +1,17 @@
 namespace StevanFreeborn.Atproto.IdentityResolver;
 
 /// <summary>
-///
+/// Represents an identifier for the atproto network.
 /// </summary>
 public abstract class AtprotoId
 {
   /// <summary>
-  ///
+  /// Gets the string representation of the underlying id.
   /// </summary>
   public string Value { get; protected set; } = string.Empty;
 
   /// <summary>
-  ///
+  /// Constructs a strongly typed representation of the given id.
   /// </summary>
   public static AtprotoId From(string atprotoId)
   {
@@ -37,14 +37,14 @@ public abstract class AtprotoId
 }
 
 /// <summary>
-///
+/// Represents a did on the atproto network.
 /// </summary>
 public class Did : AtprotoId
 {
   private static readonly string[] ValidPrefixes = ["did:web:", "did:plc:"];
 
   /// <summary>
-  ///
+  /// Gets the method associated with the did.
   /// </summary>
   public string Method { get; private set; }
 
@@ -72,7 +72,7 @@ public class Did : AtprotoId
   }
 
   /// <summary>
-  ///
+  /// Constructs a strongly-typed representation of the did.
   /// </summary>
   public static new Did From(string did)
   {
@@ -103,7 +103,7 @@ public class Did : AtprotoId
 }
 
 /// <summary>
-///
+/// Represents a handle for an id on the atproto network.
 /// </summary>
 public class Handle : AtprotoId
 {
@@ -123,8 +123,14 @@ public class Handle : AtprotoId
   }
 
   /// <summary>
-  ///
+  /// Constructs a strongly-typed representation of the handle.
   /// </summary>
+  /// <param name="handle">The handle for the id you'd like to represent</param>
+  /// <returns>An instance of a <see cref="Handle"/></returns>
+  /// <exception cref="ArgumentException">
+  /// Thrown when <paramref name="handle"></paramref> is null or empty.
+  /// Thrown when <paramref name="handle"></paramref> handle starts with '@'.
+  /// </exception>
   public static new Handle From(string handle)
   {
     return new(handle);
