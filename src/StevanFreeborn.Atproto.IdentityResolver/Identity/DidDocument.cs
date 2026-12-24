@@ -15,7 +15,8 @@ public sealed class DidDocument
   /// </summary>
   [JsonPropertyName("@context")]
   [JsonConverter(typeof(StringToCollectionConverter))]
-  public Collection<string> Context { get; private set; } = [];
+  [JsonInclude]
+  public Collection<string> Context { get; internal set; } = [];
 
   /// <summary>
   ///
@@ -27,19 +28,22 @@ public sealed class DidDocument
   ///
   /// </summary>
   [JsonPropertyName("alsoKnownAs")]
-  public Collection<string> AlsoKnownAs { get; private set; } = [];
+  [JsonInclude]
+  public Collection<string> AlsoKnownAs { get; internal set; } = [];
 
   /// <summary>
   ///
   /// </summary>
   [JsonPropertyName("verificationMethod")]
-  public Collection<VerificationMethod> VerificatonMethod { get; private set; } = [];
+  [JsonInclude]
+  public Collection<VerificationMethod> VerificatonMethod { get; internal set; } = [];
 
   /// <summary>
   ///
   /// </summary>
   [JsonPropertyName("service")]
-  public Collection<Service> Service { get; private set; } = [];
+  [JsonInclude]
+  public Collection<Service> Service { get; internal set; } = [];
 }
 
 /// <summary>
