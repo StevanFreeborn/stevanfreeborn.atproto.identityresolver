@@ -51,6 +51,26 @@ public sealed class DefaultDidDocumentRetrieverTests : IDisposable
   }
 
   [Fact]
+  public async Task GetByPlcOrThrowAsync_WhenResponseHasCollections_ItShouldPopulateThem()
+  {
+    var did = Did.From("did:plc:abc123");
+
+    _mockHttpMessageHandler
+      .When(HttpMethod.Get, $"https://plc.directory/{did.Value}")
+      .Respond(
+        "application/json",
+        """{"@context":"https://www.w3.org/ns/did/v1","id":"did:plc:abc123","alsoKnownAs":["at://alice.example"],"verificationMethod":[{"id":"did:plc:abc123#key","type":"Multikey","controller":"did:plc:abc123","publicKeyMultibase":"zki1"}],"service":[{"id":"#atproto_pds","type":"AtprotoPersonalDataServer","serviceEndpoint":"https://pds.example"}]}"""
+      );
+
+    var result = await _sut.GetByPlcOrThrowAsync(did, TestContext.Current.CancellationToken);
+
+    result.Context.Should().ContainSingle().Which.Should().Be("https://www.w3.org/ns/did/v1");
+    result.AlsoKnownAs.Should().ContainSingle().Which.Should().Be("at://alice.example");
+    result.VerificatonMethod.Should().ContainSingle().Which.Id.Should().Be("did:plc:abc123#key");
+    result.Service.Should().ContainSingle().Which.ServiceEndpoint.Should().Be("https://pds.example");
+  }
+
+  [Fact]
   public async Task GetByWebOrThrowAsync_WhenDidHasNoPath_ItShouldRequestWellKnownEndpoint()
   {
     var did = Did.From("did:web:stevan.cc");
