@@ -22,9 +22,11 @@ public sealed class StringToCollectionConverterTests
   {
     using var stream = new MemoryStream();
     using var writer = new Utf8JsonWriter(stream);
-    
+
     _converter.Write(writer, value, _options);
-    
+
+    writer.Flush();
+
     return Encoding.UTF8.GetString(stream.ToArray());
   }
 

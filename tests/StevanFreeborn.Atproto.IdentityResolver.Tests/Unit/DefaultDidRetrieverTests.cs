@@ -1,9 +1,9 @@
 using System.Net;
 using System.Text.Json;
 
-using StevanFreeborn.Atproto.IdentityResolver.Exceptions;
-
 using RichardSzalay.MockHttp;
+
+using StevanFreeborn.Atproto.IdentityResolver.Exceptions;
 using StevanFreeborn.Atproto.IdentityResolver.Retrieval;
 
 namespace StevanFreeborn.Atproto.IdentityResolver.Tests.Unit;
