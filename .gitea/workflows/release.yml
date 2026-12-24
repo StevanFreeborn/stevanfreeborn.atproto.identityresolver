@@ -6,6 +6,8 @@ jobs:
   release:
     name: Version, Build, and Release
     runs-on: ubuntu-latest
+    env:
+      DOTNET_SYSTEM_GLOBALIZATION_INVARIANT: "1"
     steps:
       - name: Checkout
         uses: actions/checkout@v6
