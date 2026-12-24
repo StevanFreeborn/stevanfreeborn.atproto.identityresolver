@@ -13,6 +13,9 @@ public abstract class AtprotoId
   /// <summary>
   /// Constructs a strongly typed representation of the given id.
   /// </summary>
+  /// <param name="atprotoId">The identifier to represent.</param>
+  /// <returns>An <see cref="AtprotoId"/> representing the given identifier.</returns>
+  /// <exception cref="ArgumentException">Thrown when <paramref name="atprotoId"/> is null or empty.</exception>
   public static AtprotoId From(string atprotoId)
   {
     if (string.IsNullOrEmpty(atprotoId))
@@ -33,7 +36,6 @@ public abstract class AtprotoId
     var hostType = Uri.CheckHostName(did);
     return hostType == UriHostNameType.Dns && did.Contains('.', StringComparison.OrdinalIgnoreCase);
   }
-
 }
 
 /// <summary>
@@ -47,6 +49,11 @@ public class Did : AtprotoId
   /// Gets the method associated with the did.
   /// </summary>
   public string Method { get; private set; }
+
+  /// <summary>
+  /// Gets the portion of the did that follows the method prefix.
+  /// </summary>
+  public string MethodSpecificId { get; private set; }
 
   private Did(string did)
   {
@@ -65,15 +72,17 @@ public class Did : AtprotoId
       throw new ArgumentException("Must not be null or empty without did method prefix", nameof(did));
     }
 
-    // Method should probably be a strongly
-    // typed object
     Method = prefix.Contains("web", StringComparison.OrdinalIgnoreCase) ? "web" : "plc";
+    MethodSpecificId = didWithoutPrefix;
     Value = did;
   }
 
   /// <summary>
   /// Constructs a strongly-typed representation of the did.
   /// </summary>
+  /// <param name="did">The did to represent.</param>
+  /// <returns>A <see cref="Did"/> representing the given did.</returns>
+  /// <exception cref="ArgumentException">Thrown when <paramref name="did"/> is not a valid did:web or did:plc identifier.</exception>
   public static new Did From(string did)
   {
     return new(did);
