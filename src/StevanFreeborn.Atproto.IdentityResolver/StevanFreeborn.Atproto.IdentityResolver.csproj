@@ -8,7 +8,7 @@
   </PropertyGroup>
   <PropertyGroup>
     <PackageId>StevanFreeborn.Atproto.IdentityResolver</PackageId>
-    <Version>0.0.1</Version>
+    <Version>0.0.2</Version>
     <Authors>Stevan Freeborn</Authors>
     <Description>A minimalistic, AOT-compatible library for resolving did:plc and did:web identities on the AT Protocol network using either railway-oriented or exception-based control flow.</Description>
     <PackageTags>atproto;did;handle;identity;resolution;bluesky</PackageTags>
